@@ -1,56 +1,74 @@
-import { useEffect } from 'react';
-import { SplashScreen, Stack } from 'expo-router';
-import { useFonts } from 'expo-font';
+import { useState } from 'react';
+import { Tabs, TabSlot, TabList, TabTrigger, TabTriggerSlotProps } from 'expo-router/ui';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, Text, View } from 'react-native';
 
-import { CustomHeader } from '../shared/components/CustomHeader';
-import { theme } from '../shared/themes/Theme';
-import "./../global.css";
-
-
-SplashScreen.preventAutoHideAsync();
-
-export default function RootLayout() {
-  const [loaded] = useFonts({
-    PoppinsRegular: require('./../../assets/fonts/Poppins/Poppins-Regular.ttf'),
-    PoppinsBold: require('./../../assets/fonts/Poppins/Poppins-Bold.ttf'),
-  });
+import { theme } from '../../shared/themes/Theme';
 
 
-  useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded]);
-
-
-  if (!loaded) return null;
+export default function Layout() {
+  const insets = useSafeAreaInsets();
 
   return (
-    <Stack
-      screenOptions={{
-        header: CustomHeader,
-        headerTintColor: theme.colors.text,
-        contentStyle: {
-          backgroundColor: theme.colors.background,
-        },
-        headerStyle: {
-          backgroundColor: theme.colors.paper,
-        },
-        headerTitleStyle: {
-          color: theme.colors.text,
-          fontFamily: theme.fonts.family.bold,
-        },
+    <View
+      style={{
+        flex: 1,
+        marginTop: insets.top,
+        marginBottom: insets.bottom,
+        marginLeft: insets.left,
+        marginRight: insets.right,
       }}
     >
-      <Stack.Screen
-        name='(tabs)'
-        options={{ headerShown: false }}
-      />
+      <Tabs>
+        <TabList
+          style={{
+            gap: 16,
+            marginBottom: 24,
+            paddingVertical: 8,
+            paddingHorizontal: 16,
+            marginHorizontal: 'auto',
+            borderRadius: theme.corner.large,
+            backgroundColor: theme.colors.paper,
+          }}
+        >
+          <TabTrigger name="index" href="/" asChild>
+            <CustomTabButton
+              text='Início'
+            />
+          </TabTrigger>
+          <TabTrigger name="About" href="/About" asChild>
+            <CustomTabButton
+              text='Sobre'
+            />
+          </TabTrigger>
+        </TabList>
 
-      <Stack.Screen
-        name='matches/MatchDetail'
-        options={{ title: 'Detalhes' }}
-      />
-    </Stack>
+        <TabSlot />
+      </Tabs>
+    </View >
+  );
+}
+
+type TCustomTabButtonProps = TabTriggerSlotProps & {
+  text: string;
+}
+const CustomTabButton = ({ isFocused, text, onPressIn, onPressOut, ...props }: TCustomTabButtonProps) => {
+  const [pressed, setPressed] = useState(false);
+
+  return (
+    <Pressable
+      {...props}
+      className='px-2 py-1'
+      style={{ opacity: pressed ? 0.5 : 1 }}
+      onPressIn={(event) => { setPressed(true); onPressIn?.(event); }}
+      onPressOut={(event) => { setPressed(false); onPressOut?.(event); }}
+    >
+      <Text
+        className='text-text text-base font-regular'
+        style={{ textDecorationLine: isFocused ? 'underline' : undefined }}
+      >
+        {text}
+      </Text>
+    </Pressable>
   );
 }

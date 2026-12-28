@@ -1,19 +1,444 @@
 import { useRouter } from 'expo-router';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Alert, View } from 'react-native';
+
+import { Contained } from '../../shared/components/custom-buttons/Contained';
+import { MatchListItem } from '../../shared/components/home/MatchListItem';
+import { Section } from '../../shared/components/Section';
+import { Card } from '../../shared/components/Card';
 
 
 export default function Index() {
   const router = useRouter();
 
   return (
-    <View className='items-center justify-center flex-1 '>
-      <Text className='font-regular text-text'>Home</Text>
+    <View className='flex-1 px-2 gap-6'>
+      <View className='items-center'>
+        <Contained
+          text='Nova partida'
+        />
+      </View>
 
-      <TouchableOpacity onPress={() => router.push('/matches/MatchDetail')}>
-        <Text
-          className="text-xl font-bold text-text"
-        >Go to Detail</Text>
-      </TouchableOpacity>
+
+      <Section title="Partidas em andamento">
+        <Card>
+          <MatchListItem
+            mode='classic'
+            currentRound={2}
+            status='ongoing'
+            numberOfRounds={3}
+            onPress={() => Alert.alert('Clicado')}
+          />
+        </Card>
+      </Section>
+
+      <Section title="Histórico de partidas">
+        <Card>
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='win'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='lose'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+          <MatchListItem
+            divider
+            status='draw'
+            mode='classic'
+            currentRound={2}
+            numberOfRounds={3}
+            onPress={() => router.push('/matches/MatchDetail')}
+          />
+        </Card>
+      </Section>
+
     </View>
   );
 }
