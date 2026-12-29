@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
 
 
-interface IMatchHistory {
+export interface IMatchHistory {
   id: string,
   mode: 'classic',
   status: 'ongoing' | 'lose' | 'win' | 'draw',
@@ -22,16 +22,24 @@ export const StorageMatchHistory = {
 
     return matches;
   },
-  async create(match: Omit<IMatchHistory, 'id'>) {
+  async create(match: Omit<IMatchHistory, 'id'>): Promise<string> {
     const matchToInsert = { ...match, id: Crypto.randomUUID() };
 
     const matches = await StorageMatchHistory.getAll();
+
+    const matchesOngoing = matches.filter(match => match.status === 'ongoing');
+    if (matchesOngoing.length > 0) {
+      throw new Error("Match ongoing limit archived");
+    }
+
 
     matches.unshift(matchToInsert);
 
     const matchesAsString = JSON.stringify(matches);
 
     await AsyncStorage.setItem('MatchHistory', matchesAsString);
+
+    return matchToInsert.id;
   },
   async update(matchToInsert: IMatchHistory) {
     let matches = await StorageMatchHistory.getAll();
