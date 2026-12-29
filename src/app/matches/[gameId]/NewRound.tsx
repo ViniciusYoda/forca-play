@@ -90,7 +90,7 @@ export default function NewRound() {
   );
 
   return (
-    <ScrollView className='flex-1 p-2 pt-6'>
+    <ScrollView className='flex-1 px-4 py-5'>
       <View className='gap-6'>
 
         <Text className='font-bold text-lg text-text text-center'>

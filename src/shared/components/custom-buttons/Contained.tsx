@@ -20,7 +20,7 @@ export const Contained = ({ text, color, disabled, onPress }: TContainedProps) =
       disabled={disabled}
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
-      className='px-4 py-3 rounded-sm border-4'
+      className='px-5 py-3 rounded-xl border-2'
       style={{
         opacity: (pressed || disabled) ? 0.5 : 1,
         backgroundColor: color === 'primary'

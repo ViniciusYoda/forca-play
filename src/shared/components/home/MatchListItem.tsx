@@ -23,7 +23,7 @@ export const MatchListItem = ({ mode, status, numberOfRounds, divider, currentRo
       onPress={onPress}
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
-      className='flex-row px-2 py-1 border-background items-center justify-between'
+      className='flex-row px-3 py-3 rounded-xl mb-2 bg-[#3A3F45] items-center justify-between'
       style={{
         opacity: pressed ? 0.5 : undefined,
         borderTopWidth: divider ? 1 : undefined,

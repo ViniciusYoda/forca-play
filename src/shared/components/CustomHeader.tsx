@@ -1,4 +1,4 @@
-import { NativeStackHeaderProps } from '@react-navigation/native-stack';
+import { NativeStackHeaderProps } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons'
@@ -11,9 +11,16 @@ export const CustomHeader = ({ back, options, navigation }: NativeStackHeaderPro
 
 
   return (
-    <View style={{ marginTop: insets.top }}>
+    <View
+      style={{
+        paddingTop: insets.top,
+        backgroundColor: theme.colors.background,
+        borderBottomColor: 'rgba(255,255,255,0.08)',
+        borderBottomWidth: 1,
+      }}
+    >
 
-      <View className='bg-paper m-2 rounded-lg flex-row items-center justify-center p-2 h-10'>
+      <View className='m-2 px-3 h-12 flex-row items-center justify-center'>
         {back && (
           <TouchableOpacity
             className='absolute left-2'

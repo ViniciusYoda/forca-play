@@ -14,7 +14,7 @@ export const RoundListItem = ({ divider, correctLetters, status, tip, word, wron
   return (
     <View
       style={{ borderTopWidth: divider ? 1 : undefined, }}
-      className='px-2 py-1 border-background'
+      className='px-3 py-3 rounded-xl border-white/10'
     >
       <View className='flex-row justify-between items-center mb-2'>
         <Text className='text-text font-bold text-lg uppercase'>

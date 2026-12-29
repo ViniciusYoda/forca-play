@@ -9,7 +9,16 @@ export const Card = ({ children, className = '' }: TCardProps) => {
 
 
   return (
-    <View className={`bg-paper p-4 rounded-lg gap-0.5 ${className}`}>
+    <View
+      className={`bg-paper p-4 rounded-xl border border-white/10 gap-1 ${className}`}
+      style={{
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.18,
+        shadowRadius: 8,
+        elevation: 3,
+      }}
+    >
       {children}
     </View>
   );

@@ -1,7 +1,4 @@
-import { Config } from 'tailwindcss';
-
 import { theme } from './src/shared/themes/Theme';
-
 
 export default {
   content: [
@@ -28,6 +25,7 @@ export default {
       fontFamily: {
         bold: theme.fonts.family.bold,
         regular: theme.fonts.family.regular,
+        italic: theme.fonts.family.italic,
       },
       fontSize: {
         sm: `${theme.fonts.sizes.small}px`,
@@ -38,4 +36,4 @@ export default {
     },
   },
   plugins: [],
-} satisfies Config
+};

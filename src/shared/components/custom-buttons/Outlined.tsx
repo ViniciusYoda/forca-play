@@ -19,7 +19,7 @@ export const Outlined = ({ text, color, disabled, onPress }: TOutlinedProps) => 
       disabled={disabled}
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
-      className='border-4 bg-paper px-4 py-3 rounded-sm'
+      className='border-2 bg-paper px-5 py-3 rounded-xl'
       style={{
         opacity: (pressed || disabled) ? 0.5 : 1,
         borderColor: color === 'primary'

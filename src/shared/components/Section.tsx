@@ -8,10 +8,10 @@ type TSectionProps = {
 export const Section = ({ children, title }: TSectionProps) => {
 
   return (
-    <View className='gap-2'>
+    <View className='gap-3'>
       {['string', 'number', 'bigint', 'boolean'].includes(typeof title)
         ? (
-          <Text className='text-text font-regular text-base'>
+          <Text className='text-text font-bold text-base px-1'>
             {title}
           </Text>
         )

@@ -28,7 +28,7 @@ export default function About() {
 
   return (
     <ScrollView>
-      <View className='gap-6 px-2'>
+      <View className='gap-6 px-4 py-5'>
         <Section title="Sobre o ForcaPlay">
           <Card>
             <View className='gap-5'>

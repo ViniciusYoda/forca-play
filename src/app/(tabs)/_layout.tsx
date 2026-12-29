@@ -52,7 +52,7 @@ export default function Layout() {
 type TCustomTabButtonProps = TabTriggerSlotProps & {
   text: string;
 }
-const CustomTabButton = ({ isFocused, text, onPressIn, onPressOut, ...props }: TCustomTabButtonProps) => {
+const CustomTabButton = ({ isFocused, text, onPressIn, onPressOut, ref, ...props }: TCustomTabButtonProps) => {
   const [pressed, setPressed] = useState(false);
 
   return (

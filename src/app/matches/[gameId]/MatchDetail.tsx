@@ -36,8 +36,8 @@ export default function MatchDetail() {
   );
 
   return (
-    <ScrollView className='flex-1 p-2'>
-      <View className='gap-2'>
+    <ScrollView className='flex-1 px-4 py-5'>
+      <View className='gap-5'>
         <Section
           title={
             <Text className='text-text font-base font-regular'>

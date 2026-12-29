@@ -48,9 +48,13 @@ export default function Index() {
 
 
   return (
-    <ScrollView>
-      <View className='flex-1 px-2 gap-6'>
-        <View className='items-center'>
+    <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+      <View className='flex-1 px-4 py-5 gap-6'>
+        <View className='items-center py-5 rounded-2xl border border-white/10 bg-paper'>
+          <Text className='text-primary font-bold text-2xl mb-1'>ForcaPlay</Text>
+          <Text className='text-text/70 font-regular text-sm mb-5'>
+            Teste seu vocabulário
+          </Text>
           <Contained
             text='Nova partida'
             disabled={matchesOngoing.length > 0}

@@ -40,7 +40,7 @@ export const Select = ({ data, label, disabled, onSelect, value, onGetSelected, 
         renderButton={(selectedItem) => (
           <View
             style={{ opacity: disabled ? 0.5 : undefined }}
-            className='border-4 border-text rounded px-4 py-4 flex-row justify-between items-center'
+            className='border-2 border-white/20 rounded-xl px-4 py-4 flex-row justify-between items-center'
           >
             <Text className='text-text text-base font-regular'>
               {onGetItemLabel(selectedItem) || 'Selecione'}

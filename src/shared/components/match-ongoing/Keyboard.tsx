@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Dimensions, Text, TouchableOpacity, View } from 'react-native';
 
 import { theme } from '../../themes/Theme';
 
@@ -10,6 +10,8 @@ type TKeyboardProps = {
   onSelect(letter: string): void;
 }
 export const Keyboard = ({ correctGuesses, onSelect, wrongGuesses, disabled }: TKeyboardProps) => {
+  const keySize = Math.min(36, Math.floor((Dimensions.get('window').width - 68) / 10));
+
   return (
     <View className='gap-2 items-center'>
       <View className='flex-row gap-1'>
@@ -17,9 +19,11 @@ export const Keyboard = ({ correctGuesses, onSelect, wrongGuesses, disabled }: T
           <TouchableOpacity
             key={letter}
             onPress={() => onSelect(letter)}
-            className='h-9 w-9 bg-paper rounded-sm justify-center'
+            className='bg-paper rounded-lg justify-center'
             disabled={disabled || correctGuesses.includes(letter) || wrongGuesses.includes(letter)}
             style={{
+              width: keySize,
+              height: keySize,
               opacity: disabled ? 0.5 : undefined,
               backgroundColor: correctGuesses.includes(letter)
                 ? theme.colors.correct
@@ -39,9 +43,11 @@ export const Keyboard = ({ correctGuesses, onSelect, wrongGuesses, disabled }: T
           <TouchableOpacity
             key={letter}
             onPress={() => onSelect(letter)}
-            className='h-9 w-9 bg-paper rounded-sm justify-center'
+            className='bg-paper rounded-lg justify-center'
             disabled={disabled || correctGuesses.includes(letter) || wrongGuesses.includes(letter)}
             style={{
+              width: keySize,
+              height: keySize,
               opacity: disabled ? 0.5 : undefined,
               backgroundColor: correctGuesses.includes(letter)
                 ? theme.colors.correct
@@ -61,9 +67,11 @@ export const Keyboard = ({ correctGuesses, onSelect, wrongGuesses, disabled }: T
           <TouchableOpacity
             key={letter}
             onPress={() => onSelect(letter)}
-            className='h-9 w-9 bg-paper rounded-sm justify-center'
+            className='bg-paper rounded-lg justify-center'
             disabled={disabled || correctGuesses.includes(letter) || wrongGuesses.includes(letter)}
             style={{
+              width: keySize,
+              height: keySize,
               opacity: disabled ? 0.5 : undefined,
               backgroundColor: correctGuesses.includes(letter)
                 ? theme.colors.correct

@@ -53,14 +53,19 @@ export default function NewMatch() {
 
 
   return (
-    <ScrollView className='flex-1 p-2'>
-      <View className='gap-6 pt-6'>
+    <ScrollView className='flex-1 px-4 py-5'>
+      <View className='gap-6 pt-2'>
 
-        <Text className='text-text font-regular text-base text-center'>
-          Modo clássico offline
-        </Text>
+        <View className='items-center rounded-2xl border border-white/10 bg-paper px-5 py-6'>
+          <Text className='text-primary font-bold text-xl'>
+            Modo clássico
+          </Text>
+          <Text className='text-text/70 font-regular text-sm mt-1'>
+            Jogo offline
+          </Text>
+        </View>
 
-        <View className='gap-4'>
+        <View className='gap-4 rounded-2xl border border-white/10 bg-paper p-4'>
           <Select
             value={difficulty}
             label='Dificuldade'

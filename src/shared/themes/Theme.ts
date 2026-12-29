@@ -1,10 +1,7 @@
-
-
-
 export const theme = {
   colors: {
-    background: '#454545',
-    paper: '#575757',
+    background: '#24272B',
+    paper: '#33373D',
     text: '#FFFFFF',
     primary: '#FFE100',
     alert: '#FFFF00',
